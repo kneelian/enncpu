@@ -47,39 +47,39 @@ $def KEY_MINUS      #45
 $def KEY_PERIOD     #46
 $def KEY_SLASH      #47
 
-$def KEY_ARROW_UP #0x08	    ; these partially overlap
-$def KEY_ARROW_DOWN #0x09   ; with other keys due to
-$def KEY_ARROW_LEFT #0x07   ; exvec taking only a byte
-$def KEY_ARROW_RIGHT #0x06  ; of keyboard input
-$def KEY_RSHIFT #0x58
-$def KEY_RCTRL  #0x59       ; use second byte
-$def KEY_LSHIFT #0x54       ; as disambiguator
-$def KEY_LCTRL  #0x55
-$def KEY_F1  #0x22
-$def KEY_F2  #0x23
-$def KEY_F3  #0x24
-$def KEY_F4  #0x25
-$def KEY_F5  #0x26
-$def KEY_F6  #0x27 
-$def KEY_F7  #0x28 
-$def KEY_F8  #0x29
-$def KEY_F9  #0x2a
-$def KEY_F10 #0x2b
-$def KEY_F11 #0x2c
-$def KEY_F12 #0x2d
-$def KEY_KP_0 #0x40
-$def KEY_KP_1 #0x41
-$def KEY_KP_2 #0x42
-$def KEY_KP_3 #0x43
-$def KEY_KP_4 #0x44
-$def KEY_KP_5 #0x45
-$def KEY_KP_6 #0x46
-$def KEY_KP_7 #0x47
-$def KEY_KP_8 #0x48
-$def KEY_KP_9 #0x49
+$def KEY_ARROW_UP    #265
+$def KEY_ARROW_DOWN  #264
+$def KEY_ARROW_LEFT  #263
+$def KEY_ARROW_RIGHT #262
+$def KEY_RSHIFT #344
+$def KEY_RCTRL  #345        ; use second byte
+$def KEY_LSHIFT #340        ; as disambiguator
+$def KEY_LCTRL  #341
+$def KEY_F1  #290
+$def KEY_F2  #291
+$def KEY_F3  #292
+$def KEY_F4  #293
+$def KEY_F5  #294
+$def KEY_F6  #295 
+$def KEY_F7  #296 
+$def KEY_F8  #297
+$def KEY_F9  #298
+$def KEY_F10 #299
+$def KEY_F11 #300
+$def KEY_F12 #301
+$def KEY_KP_0 #320
+$def KEY_KP_1 #321
+$def KEY_KP_2 #322
+$def KEY_KP_3 #323
+$def KEY_KP_4 #324
+$def KEY_KP_5 #325
+$def KEY_KP_6 #326
+$def KEY_KP_7 #327
+$def KEY_KP_8 #328
+$def KEY_KP_9 #329
 
-; hacky!
-; using address resolution
-; to load constants
-$def FB_WIDTH #0x028A
+$def FB_WIDTH  #0x028A
 $def FB_HEIGHT #0x0190
+
+$def FRAMEBUFF #0x800000
+$def KEYB_BASE #0x87f400
