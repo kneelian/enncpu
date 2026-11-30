@@ -107,7 +107,7 @@ $include raylib-constants.enn
 	GETL  C, B
 	MOV   A, KEY_Q
 	CEQ   A, C
-	JLA   @ERROR
+	JLA.P @ERROR
 
 	GETM  C, B
 	CEQ   C, #0
