@@ -1,0 +1,133 @@
+.ORG 0x0000
+.SEC %PGA
+	MOVM A, #0x0400
+	JMR  A
+
+@STREQ
+	FAR JMO @STREQ_M
+@STRCMP
+	FAR JMO @STRCMP_M
+@HASH
+	FAR JMO @HASH_M
+
+; A and B pointers
+; return 1 if equal
+; return 0 if differnt
+@STREQ_M
+	PSHS C
+	PSHS D
+
+	@STREQ_L1
+		LDRB C, A+
+		LDRB D, B+
+
+		CNE   C, D
+		MOV.P A, #0
+		JMO.P @STREQ_L2
+		CEQ   C, #0
+		MOV.P A, #1
+		JMO.P @STREQ_L2
+
+		JMO @STREQ_L1
+
+	@STREQ_L2
+
+	POPS D
+	POPS C
+	RET
+
+; A and B pointers
+; return position of difference
+@STRCMP_M
+	PSHS C
+	PSHS D
+	PSHS E
+
+	MOV  E, #1
+
+	@STRCMP_L1
+		LDRB C, A+
+		LDRB D, B+
+
+		CNE   C, D
+		MOV.P A, E
+		JMO.P @STRCMP_L2
+		CEQ   C, #0
+		MOV.P A, #0
+		JMO.P @STRCMP_L2
+		ADD   E, #1
+
+		JMO @STRCMP_L1
+
+	@STRCMP_L2
+
+	POPS E
+	POPS D
+	POPS C
+	RET
+
+; hashes A
+; bias = ~0.02447
+@HASH_M
+	PSHS B
+	
+	MOV  B, A
+	LSHR B, #22
+	ADD  A, B
+	MOV  B, A
+	LSHL B, #18
+	SUB  A, B
+	MOV  B, A
+	LSHR B, #20
+	ADD  A, B
+	MOVL B, #0x2c05ad
+	MOVM B, #0x2c05ad
+	MOVH B, #0x2c05ad
+	MULA A, B
+	MOV  B, A
+	LSHR B, #10
+	BXOR A, B
+	MOVL B, #0xf4bd45
+	MOVM B, #0xf4bd45
+	MOVH B, #0xf4bd45
+	MULA A, B
+	MOV  B, A
+	LSHR B, #10
+	BXOR A, B
+
+	POPS B
+	RET
+
+%PGA
+
+.ORG 0x0400
+.SEC %MAIN
+	MASK
+	ADRL A, @STK
+	ADRM A, @STK
+	WKS  A
+
+	ADRL A, @STRA
+	ADRM A, @STRA
+	JLA  @HASH
+
+	MOV  B, A
+
+	ADRL A, @STRA
+	ADRM A, @STRA
+	ADD  A, #4
+	JLA  @HASH
+
+	ERR
+
+@STRA
+.ASCIZ This b string a
+.INT8  0x00
+@STRB
+.ASCIZ This b string b
+.INT8  0x00
+
+%MAIN
+
+.ORG 0x1000
+@STK

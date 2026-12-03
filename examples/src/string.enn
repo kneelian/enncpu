@@ -1,0 +1,103 @@
+.ORG 0x0000
+.SEC %MAIN
+
+	MASK
+FAR JMO @ENTRY
+
+@STRSEEK
+	FAR JMO @STRSEEK_MAIN
+	
+@STRCMP
+	FAR JMO @STRCMP_MAIN
+
+	ERR
+
+@STRCMP_MAIN
+	PSHS C
+	PSHS D
+	PSHS E
+
+	MOV E, #1
+
+	CEQ   A, B
+	JMO.P @STRCMP_END ; equal to itself
+
+	@STRCMP_LOOP
+		LDRB  C, A+
+		LDRB  D, B+
+
+		CNE   C, D
+		MOV.P E, #0
+		JMO.P @STRCMP_END
+
+		CNE   C, #0
+		JMO.P @STRCMP_LOOP
+		; if C = D, and C = 0
+		; then we've reached the end
+		; of our string
+
+	@STRCMP_END
+
+	MOV  A, E
+
+	POPS E
+	POPS D
+	POPS C
+	RET
+
+@STRSEEK_MAIN
+	PSHS C
+	PSHS D
+
+	MOV  D, #0
+
+	@STRSEEK_LOOP
+		LDRB  C, A+
+
+	    CEQ   C, #0
+	    MOV.P D, #0
+	 OR CEQ   B, C
+		JMO.P @STRSEEK_END
+
+		ADD   D, #1
+		JMO   @STRSEEK_LOOP
+
+	@STRSEEK_END
+	MOV  A, D
+
+	POPS D
+	POPS C
+	RET
+
+@ENTRY
+	MOVL A, #0x00
+	MOVM A, #0x80
+	WKS  A
+
+	ADRL A, @STR_A
+	ADRM A, @STR_A
+;	ADD  A, #0x0a
+;	LDRB F, A
+;	DBGC F
+;	SUB  A, #0x0a
+	MOVL B, 'x'
+	JLA  @STRSEEK
+
+	DBGH
+
+	ADRL  A, @STR_A
+	ADRM  A, @STR_A
+	ADRL  B, @STR_A
+	ADRM  B, @STR_A
+	JLA   @STRCMP
+
+	DBGH 
+	
+	ERR
+
+@STR_A
+.ASCIZ This is a xtring
+@STR_B
+.ASCIZ This is a xtring
+
+%MAIN

@@ -7,6 +7,128 @@ $include raylib-constants.enn
 	ADRM A, @START
 	JMR  A
 
+@PRINT
+	FAR JMO @PRINT_M
+@I2S
+	FAR JMO @I2S_M
+@F2S
+	FAR JMO @F2S_M
+
+; instring in A
+@PRINT_M
+	PSHS B
+
+	@PRINT_LOOP
+		LDRB  B, A+
+		DBGC  B
+		JMNZO B, @PRINT_LOOP
+
+	POPS B
+	RET
+
+; buffer (12b or more) in A
+; number in B
+@I2S_M
+	PSHS A
+	PSHS C
+	PSHS D
+
+	MOV  C, #10
+	PSHB C
+
+	@I2S_L1
+		MOV   D, B
+		MOD   D, C
+		PSHB  D
+		DIV   B, C
+		JMNZO B, @I2S_L1
+
+	MOV D, '0'
+
+	@I2S_L2
+		POPB  B
+		CEQ   B, #10
+		JMO.P @I2S_L3
+		ADD   B, D
+		STRB  B, A+
+		JMO   @I2S_L2
+	@I2S_L3
+
+	MOV  B, #0
+	STRB B, A+
+
+	POPS D
+	POPS C
+	POPS A
+	RET
+
+; buffer (24b or more) in A
+; number in B
+@SMALL_FLOAT
+.FP24 0.99999
+@F2S_M
+	PSHS A
+	PSHS C
+	PSHS D
+	PSHS E
+
+	ADRL E, @SMALL_FLOAT
+	ADRM E, @SMALL_FLOAT
+	LDRS E, E
+
+	FC0   C
+	FCLT  B, C
+	MOV   D, '+'
+	MOV.P D, '-'
+	STRB  D, A+
+
+	MOV  C, #10
+	PSHB C
+	FCNV C, C
+
+	@F2S_L1
+		MOV   D, B
+		FMOD  D, C
+		FCST  D, D
+		PSHB  D
+		DIV   B, C
+		FCGT  B, E
+		JMO.P @F2S_L1
+
+	MOV  D, '0'
+
+	@F2S_L2
+		POPB  E
+		CEQ   E, #10
+		JMO.P @F2S_L3
+		ADD   E, D
+		STRB  E, A+
+		JMO @F2S_L2
+	@F2S_L3
+
+	MOV  E, '.'
+	STRB E, A+
+
+	MOV D, #5
+	@F2S_L4
+		FMUL  B, C
+		MOV   E, B
+		FCST  E, E
+		ADD   E, '0'
+		STRB  E, A+
+		SUB   D, #1
+		JMNZO D, @F2S_L4
+
+	MOV  B, #0
+	STRB B, A
+
+	POPS E
+	POPS D
+	POPS C
+	POPS A
+	
+	RET
+
 @ERROR
 	JLA @GET_TIMER
 	ERR
@@ -22,6 +144,9 @@ $include raylib-constants.enn
 .ORG 0x0400
 .SEC %MAIN
 
+@BUFFER
+.REP 0x00 32
+
 @START
 
 	ADRL A, @STK
@@ -31,6 +156,8 @@ $include raylib-constants.enn
 	ADRL A, @EXVEC
 	ADRM A, @EXVEC
 	WXV  A
+
+	ERR
 
 	MOV  A, #0xff
 

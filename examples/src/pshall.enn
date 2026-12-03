@@ -1,0 +1,26 @@
+.ORG 0x0000
+.SEC %MAIN
+
+	MASK
+
+	ADRL A, @STK
+	ADRM A, @STK
+	WKS  A
+
+	MOV A, #0xff
+	MOV B, #0xee
+	MOV C, #0xdd
+	MOV D, #0xcc
+
+	PSHALL
+
+	MOV A, #50
+
+	POPALL
+
+	ERR
+
+%MAIN
+
+.ORG 0x2000
+@STK

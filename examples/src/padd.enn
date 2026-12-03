@@ -1,0 +1,18 @@
+.ORG 0x0000
+.SEC %PGA
+
+	@START
+	MASK
+
+	MOVL A, #0x56
+	MOVM A, #0x34
+	MOVH A, #0x12
+
+	MOVL B, #0x11
+	PCPY B, B
+
+	PADD A, B
+
+	ERR
+
+%PGA
