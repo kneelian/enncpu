@@ -15,7 +15,7 @@ int EXEC_SYSC(u16 SYSC, CPU* me);
 
 int CPU::EXECUTE(const INSN insn)
 {
-	std::printf("This should execute a %s (0x%06x) at [0x%06x]\n", unmappings[insn.OPERATION].c_str(), insn.IMMEDIATE, IP);
+	//std::printf("This should execute a %s (0x%06x) at [0x%06x]\n", unmappings[insn.OPERATION].c_str(), insn.IMMEDIATE, IP);
 	if(insn.OPERATION == ERR) 
 	{ 
 		std::printf("OOPS! Hit an error @ 0x%06x\n", IP - 2);
