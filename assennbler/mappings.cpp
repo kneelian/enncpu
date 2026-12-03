@@ -26,6 +26,9 @@ std::unordered_map<std::string, OP> mappings =
 	{ "CGEI_OR", CGEI_OR },
 	{ "CLEI_OR", CLEI_OR },
 
+	{ "PSHALL", PSHALL },
+	{ "POPALL", POPALL },
+
 	{ "RXV", RXV },
 	{ "WXV", WXV }, 
 
@@ -390,6 +393,9 @@ std::unordered_map<OP, std::string> unmappings =
 
 	{ HALFA, "HALFA" },
 	{ HALFB, "HALFB" },
+
+	{ PSHALL, "PSHALL" },
+	{ POPALL, "POPALL" },
 
 	{ CGE, "CGE" },
 	{ CLE, "CLE" },

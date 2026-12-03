@@ -177,6 +177,9 @@ enum OP : uint16_t
 
 	PREF,
 
+	PSHALL,
+	POPALL,
+
 	FADD_48 = 0x1000,
 	FSUB_48,
 	FMUL_48,

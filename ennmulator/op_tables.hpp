@@ -40,10 +40,10 @@ OP REG_REG_TABLE[][8] =
 	{ ST2S,   /**/  STRBAD,	STRWAD,  STRSAD,
 	  LD2S,   /**/  LDRBAD,	LDRWAD,  LDRSAD },  // 1101 afterdecrement
 
-	{ ERR, ERR, /**/ PADD,    ERR,
-	  ERR, ERR, /**/ PSUB,    ERR},   // 1110
-	{ ERR, ERR, /**/ PMUL,    ERR,
-	  ERR, ERR, /**/ PDIV,    PCPY },   // 1111
+	{ PSHALL, POPALL, /**/ PADD,    ERR,
+	  ERR,    ERR,    /**/ PSUB,    ERR},   // 1110
+	{ ERR,    ERR,    /**/ PMUL,    ERR,
+	  ERR,    ERR,    /**/ PDIV,    PCPY },   // 1111
 };
 
 const OP REG_IMM_TBLA[] =
@@ -172,6 +172,8 @@ std::unordered_map<OP, std::string> unmappings =
 	{ JLFAR, "JLFAR" },
 	{ CXS, "CXS" },
 	{ MASK, "MASK" },
+	{ PSHALL, "PSHALL" },
+	{ POPALL, "POPALL" },
 	{ UNMASK, "UNMASK" },
 	{ STRWAI, "STRWAI" },
 	{ STRWAD, "STRWAD" },

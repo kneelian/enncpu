@@ -1427,6 +1427,47 @@ int CPU::EXECUTE(const INSN insn)
 			}
 			break;
 
+		case PSHALL:
+			if(PS & 0x0001)
+			{
+				for(int i = 0; i < 8; i++)
+				{
+					KS -= 3;
+					KS &= 0xffffff;
+					PUT_24(KS, u32(ACTIVE_SET.at(i)));
+				}			
+			}
+			else
+			{
+				for(int i = 0; i < 8; i++)
+				{
+					PS -= 3;
+					PS &= 0xffffff;
+					PUT_24(PS, u32(ACTIVE_SET.at(i)));
+				}		
+			}
+			break;
+		case POPALL:
+			if(PS & 0x0001)
+			{
+				for(int i = 7; i >= 0; i--)
+				{
+					ACTIVE_SET.at(i) = GET_24(KS);
+					KS += 3;
+					KS &= 0xffffff;
+				}
+			}
+			else
+			{
+				for(int i = 7; i >= 0; i--)
+				{
+					ACTIVE_SET.at(i) = GET_24(PS);
+					PS += 3;
+					PS &= 0xffffff;
+				}
+			}
+			break;
+
 		case SWVB:
 			if(PS & 0x0001)
 			{

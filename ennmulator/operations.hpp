@@ -167,6 +167,8 @@ enum OP : uint16_t
 	PSH2W,  PSH2S,  PSH3S,
 	POP2W,  POP2S,  POP3S,
 
+	PSHALL, POPALL, // A-H
+
 	PREF,
 
 	LOOP, LRET,

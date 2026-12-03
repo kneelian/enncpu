@@ -569,6 +569,9 @@ void ASSEMBLE(
 				case UNMASK: insn |= 0b0'01'0111'000'010001; break;
 				case CXS:    insn |= 0b0'01'0111'000'010010; break;
 
+				case PSHALL: insn |= 0b0'01'0111'000'010100; break;
+				case POPALL: insn |= 0b0'01'0111'000'010101; break;
+
 				case RET:  insn |= 0b0'01'0111'000'001000; break;
 				case ERET: insn |= 0b0'01'0111'000'001001; break;
 				case SWVB: insn |= 0b0'01'0111'000'000000; break;
@@ -587,12 +590,7 @@ void ASSEMBLE(
 				case PSUB:  insn |= 0b0'00'1110'110'000000; break;
 				case PMUL:  insn |= 0b0'00'1111'010'000000; break;
 				case PDIV:  insn |= 0b0'00'1111'110'000000; break;
-				case PBAND: insn |= 0b0'00'1110'011'000000; break;
-				case PBOR:  insn |= 0b0'00'1110'111'000000; break;
-				case PBXOR: insn |= 0b0'00'1111'011'000000; break;
 				case PCPY:  insn |= 0b0'00'1111'111'000000; break;
-
-				insn |= 0b0'00'1100'010'000000;
 
 				case PREF: insn |= 0b0'11'1111'1'00000000; break;
 
