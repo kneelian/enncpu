@@ -571,8 +571,8 @@ void ASSEMBLE(
 
 				case PSHALL: insn |= 0b0'01'0111'000'010100; break;
 				case POPALL: insn |= 0b0'01'0111'000'010101; break;
-
-				case RET:  insn |= 0b0'01'0111'000'001000; break;
+			  	
+			  	case RET:  insn |= 0b0'01'0111'000'001000; break;
 				case ERET: insn |= 0b0'01'0111'000'001001; break;
 				case SWVB: insn |= 0b0'01'0111'000'000000; break;
 				case SWVW: insn |= 0b0'01'0111'000'000001; break;

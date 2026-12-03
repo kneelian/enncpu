@@ -40,7 +40,7 @@ OP REG_REG_TABLE[][8] =
 	{ ST2S,   /**/  STRBAD,	STRWAD,  STRSAD,
 	  LD2S,   /**/  LDRBAD,	LDRWAD,  LDRSAD },  // 1101 afterdecrement
 
-	{ PSHALL, POPALL, /**/ PADD,    ERR,
+	{ ERR,    ERR,    /**/ PADD,    ERR,
 	  ERR,    ERR,    /**/ PSUB,    ERR},   // 1110
 	{ ERR,    ERR,    /**/ PMUL,    ERR,
 	  ERR,    ERR,    /**/ PDIV,    PCPY },   // 1111
@@ -140,6 +140,8 @@ const OP NO_REGISTERS[] =
 		RET,  ERET,   RESET, DBG,    // 0010
 		CALW, CNEV,   CINV,  WFINT,  // 0011
 		MASK, UNMASK, CXS,   ERR,    // 0100 
+
+		PSHALL, POPALL, ERR, ERR,    // 0101
 	};
 
 const std::array<OP, 64> DEBUGS =
