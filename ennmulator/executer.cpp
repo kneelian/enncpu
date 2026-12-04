@@ -1441,9 +1441,9 @@ int CPU::EXECUTE(const INSN insn)
 			{
 				for(int i = 0; i < 8; i++)
 				{
-					PS -= 3;
-					PS &= 0xffffff;
-					PUT_24(PS, u32(ACTIVE_SET.at(i)));
+					SP -= 3;
+					SP &= 0xffffff;
+					PUT_24(SP, u32(ACTIVE_SET.at(i)));
 				}		
 			}
 			break;
@@ -1461,9 +1461,9 @@ int CPU::EXECUTE(const INSN insn)
 			{
 				for(int i = 7; i >= 0; i--)
 				{
-					ACTIVE_SET.at(i) = GET_24(PS);
-					PS += 3;
-					PS &= 0xffffff;
+					ACTIVE_SET.at(i) = GET_24(SP);
+					SP += 3;
+					SP &= 0xffffff;
 				}
 			}
 			break;
