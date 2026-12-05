@@ -369,6 +369,19 @@ int CPU::EXECUTE(const INSN insn)
 				  & 0x00ffffff;
 			break;
 
+		case MAX:
+			ACTIVE_SET.at(insn.FIRST_REG) =
+				(ACTIVE_SET.at(insn.FIRST_REG) > ACTIVE_SET.at(insn.SECOND_REG))?
+				ACTIVE_SET.at(insn.FIRST_REG) :
+				ACTIVE_SET.at(insn.SECOND_REG);
+			break;
+		case MIN:
+			ACTIVE_SET.at(insn.FIRST_REG) =
+				(ACTIVE_SET.at(insn.FIRST_REG) < ACTIVE_SET.at(insn.SECOND_REG))?
+				ACTIVE_SET.at(insn.FIRST_REG) :
+				ACTIVE_SET.at(insn.SECOND_REG);
+			break;
+
 		case CEQI_OR:
 			if( ACTIVE_SET.at(insn.FIRST_REG) == 
 				insn.IMMEDIATE)

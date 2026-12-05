@@ -110,6 +110,8 @@ enum OP : uint16_t
 	LEAD, // leading zeros
 	TAIL, // tailing zeros
 
+	MAX, MIN, // select
+
 	LSHL, LSHR,
 	ROTL, ROTR,
 

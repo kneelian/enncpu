@@ -40,7 +40,7 @@ OP REG_REG_TABLE[][8] =
 	{ ST2S,   /**/  STRBAD,	STRWAD,  STRSAD,
 	  LD2S,   /**/  LDRBAD,	LDRWAD,  LDRSAD },  // 1101 afterdecrement
 
-	{ ERR,    ERR,    /**/ PADD,    ERR,
+	{ MAX,    MIN,    /**/ PADD,    ERR,
 	  ERR,    ERR,    /**/ PSUB,    ERR},   // 1110
 	{ ERR,    ERR,    /**/ PMUL,    ERR,
 	  ERR,    ERR,    /**/ PDIV,    PCPY },   // 1111
@@ -189,6 +189,8 @@ std::unordered_map<OP, std::string> unmappings =
 	{ PREF, "PRE" },
 	{ MULA,  "MULA" }, 
 	{ MULB,  "MULB" }, 
+	{ MIN, "MIN" },
+	{ MAX, "MAX" },
 	{ DIV,  "DIV" }, 
 	{ MOD,  "MOD" }, 
 	{ ADDI,  "ADDI" }, 
