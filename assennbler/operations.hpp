@@ -53,6 +53,8 @@ enum OP : uint16_t
 	MOV, INV, // = MOV A, !B
 	XCG, // swap Ra and Rb
 
+	MAX, MIN,
+
 	GETL, GETM, GETH, // extract byte from reg
 
 	JUNKB,
