@@ -60,6 +60,8 @@ vcpkg_installed/
 Testing/
 .cache/
 
+examples/junk/*
+
 asm
 cpu
 
@@ -71,3 +73,5 @@ floppy*
 *.bin
 *.img
 *.txt
+*.7z
+*.zip

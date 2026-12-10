@@ -213,10 +213,29 @@ int main(int argc, char** argv)
         int key = GetKeyPressed();
         if(key)
         {
-        	KEYB_BASE[1] = u8(key &  0xff);
         	KEYB_BASE[0] = u8(key >> 0x08);
+        	KEYB_BASE[1] = u8(key &  0xff);
         	basic_cpu.TRAP(0x00'04);
         }
+
+        if(IsKeyDown(KEY_LEFT_SHIFT))
+        	KEYB_BASE[2] |= 0x01;
+        if(IsKeyDown(KEY_RIGHT_SHIFT))
+        	KEYB_BASE[2] |= 0x02;
+       	if(IsKeyDown(KEY_LEFT_CONTROL))
+       		KEYB_BASE[2] |= 0x04;
+       	if(IsKeyDown(KEY_RIGHT_CONTROL))
+       		KEYB_BASE[2] |= 0x08;
+
+       	if(IsKeyUp(KEY_LEFT_SHIFT))
+        	KEYB_BASE[2] &= ~(0x01);
+        if(IsKeyUp(KEY_RIGHT_SHIFT)) 
+        	KEYB_BASE[2] &= ~(0x02);
+       	if(IsKeyUp(KEY_LEFT_CONTROL))
+       		KEYB_BASE[2] &= ~(0x04);
+       	if(IsKeyUp(KEY_RIGHT_CONTROL))
+       		KEYB_BASE[2] &= ~(0x08);
+
         if(CPU_running == false) { break; }
     }
     imgui_running = false;
