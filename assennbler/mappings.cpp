@@ -12,10 +12,10 @@ std::unordered_map<std::string, OP> mappings =
 	{ "PSUB", PSUB },
 	{ "PMUL", PMUL },
 	{ "PDIV", PDIV },
-	{ "PBAND", PBAND },
-	{ "PBOR", PBOR },
-	{ "PBXOR", PBXOR },
 	{ "PCPY", PCPY },
+
+	{ "MIN", MIN },
+	{ "MAX", MAX },
 
 	{ "CGE", CGE },
 	{ "CLE", CLE },
@@ -393,6 +393,9 @@ std::unordered_map<OP, std::string> unmappings =
 
 	{ HALFA, "HALFA" },
 	{ HALFB, "HALFB" },
+
+	{ MAX, "MAX" },
+	{ MIN, "MIN" },
 
 	{ PSHALL, "PSHALL" },
 	{ POPALL, "POPALL" },
